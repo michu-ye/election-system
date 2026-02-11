@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Voter Dashboard</h3>
+
+<h4>Your Candidate Applications</h4>
+{% for c in apps %}
+<p><b>{{c.name}}</b> - {{c.status}}
+{% if c.status == "Pending" %}
+<a href="/delete/{{c.id}}">Withdraw</a>
+{% endif %}
+</p>
+{% endfor %}
+
+<a href="/apply">Apply as Candidate</a><br>
+<a href="/vote">Vote</a><br>
+<a href="/results">Results</a><br><br>
+<a href="/logout">Logout</a>
+{% endblock %}

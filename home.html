@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="home-container">
+    <h3>Welcome to the Election Portal</h3>
+    <p class="subtitle">Secure, Transparent, and Digital Voting</p>
+
+    <div class="portal-grid">
+        <div class="portal-card">
+            <div class="icon">🎓</div>
+            <h4>Student Portal</h4>
+            <p>Vote for your candidates or apply to run for office.</p>
+            <div class="button-group">
+                <a href="/login" class="btn">Student Login</a>
+                <a href="/register" class="btn btn-secondary">Student Register</a>
+            </div>
+        </div>
+
+        <div class="portal-card">
+            <div class="icon">⚖️</div>
+            <h4>Admin Portal</h4>
+            <p>Manage the election process, candidates, and results.</p>
+            <div class="button-group">
+              <a href="{{ url_for('admin_login') }}">Admin Login</a>
+
+                <a href="/admin/register" class="btn btn-secondary">Admin Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+    .apply-container {
+        max-width: 600px;
+        margin: 50px auto;
+        perspective: 1000px;
+    }
+
+    .apply-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: 1px solid #eef2f7;
+        transition: transform 0.3s ease;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #1e3c72;
+        margin-bottom: 8px;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e6ed;
+        border-radius: 10px;
+        transition: border-color 0.3s ease;
+        font-size: 1rem;
+    }
+
+    .form-control-custom:focus {
+        border-color: #1e3c72;
+        outline: none;
+        box-shadow: 0 0 8px rgba(30, 60, 114, 0.1);
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        width: 100%;
+        font-weight: bold;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+    }
+
+    .cancel-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #7f8c8d;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .cancel-link:hover {
+        color: #e74c3c;
+    }
+</style>
+
+
+
+<div class="apply-container">
+    <div class="apply-card">
+        <div class="form-header">
+            <h2 style="color: #1e3c72; font-size: 2rem;">Candidate Application</h2>
+            <p style="color: #666;">Apply to lead your student community.</p>
+        </div>
+
+        <form action="{{ url_for('apply') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" name="dept" class="form-control-custom" placeholder="e.g. Computer Science" required>
+            </div>
+
+            <div class="form-group">
+                <label>Current CGPA</label>
+                <input type="number" step="0.01" name="gpa" class="form-control-custom" placeholder="e.g. 3.85" required>
+            </div>
+
+            <div class="form-group">
+                <label>Campaign Slogan</label>
+                <textarea name="slogan" class="form-control-custom" rows="3" placeholder="What is your vision?" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Picture</label>
+                <input type="file" name="photo" class="form-control-custom" accept="image/*" style="padding: 8px;">
+                <small style="color: #999;">Upload a professional-looking photo.</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application</button>
+            <a href="{{ url_for('dashboard') }}" class="cancel-link">Return to Dashboard</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

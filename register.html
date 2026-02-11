@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Register</h3>
+<form method="post">
+Student ID: <input name="sid" required><br><br>
+Full Name: <input name="name" required><br><br>
+Email: <input name="email" required><br><br>
+Department: <input name="dept" required><br><br>
+Year: <input name="year" required><br><br>
+<div style="margin-bottom: 15px;">
+    <label style="display: block; font-weight: bold;">Password</label>
+    <input type="password" name="pw" placeholder="••••••••" required 
+           style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label style="display: block; font-weight: bold;">Confirm Password</label>
+    <input type="password" name="cpw" placeholder="••••••••" required 
+           style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+</div>
+<button>Register</button>
+</form>
+{% endblock %}

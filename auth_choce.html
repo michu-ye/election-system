@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="section" id="authChoice" style="display: block;">
+    <h2 style="text-align:center; color:#1e3c72;">Choose Your Portal</h2>
+    <div class="card-grid">
+        <div class="card" style="border: 2px solid #1e3c72; padding: 25px; border-radius: 20px;">
+            <h3>Student Portal</h3>
+            <p>Vote or Apply for Presidency</p>
+            <button onclick="window.location.href='/login?role=student'" class="welcome-btn">Login</button>
+            <button onclick="window.location.href='/register/student'" class="welcome-btn" style="background:#666;">Register</button>
+        </div>
+        <div class="portal-card">
+            <div class="icon">⚖️</div>
+            <h4>Admin Portal</h4>
+            <p>Manage the election process, candidates, and results.</p>
+            <div class="button-group">
+                <a href="/login" class="btn">Admin Login</a>
+                <a href="/register" class="btn btn-secondary">Admin Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
